@@ -4,7 +4,7 @@ import { Component, OnInit } from '@angular/core';
   selector: 'app-notification',
   template: `<div
     class="alert alert-success text-center"
-    [hidden]="displayNotification"
+    [ngClass]="{ fadeout: displayNotification }"
   >
     This website uses cookies to improve your experience.
     <div class="close">
@@ -12,7 +12,9 @@ import { Component, OnInit } from '@angular/core';
     </div>
   </div>`,
   styles: [
-    '.notification-div {margin: 10px 0px; padding: 10px 20px;background-color: #FAD7A0; text-align: center; } ',
+    'div { margin: 10px 0px; padding: 10px 20px; text-align: center; }',
+    '.close { float: right; margin-top: -15px; }',
+    '.fadeout { visibility: hidden; opacity: 0; transition: visibility 0s 2s, opacity 2s linear; }',
   ],
 })
 export class NotificationComponent implements OnInit {
@@ -25,3 +27,4 @@ export class NotificationComponent implements OnInit {
     this.displayNotification = true;
   }
 }
+// [hidden]="displayNotification"

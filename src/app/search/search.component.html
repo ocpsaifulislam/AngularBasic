@@ -1,6 +1,6 @@
-<div class="search-div">
+<div class="search-div" [ngClass]="{changeBackground: changeValue!=''}">
     <span><b>Search: </b></span>
     <!-- <input type="text" (input)="changeSearchValue($event)"/> -->
-    <input type="text" [(ngModel)]="changeValue"/>
+    <input type="text" [(ngModel)]="changeValue" />
     <span *ngIf="changeValue !=''">You search for "{{changeValue}}"</span>
 </div>
